@@ -1,0 +1,103 @@
+<h2>Structural Directive Example</h2>
+
+<!-- ngIf example -->
+ <div *ngIf="isLoggedIn ; else loginBlock">
+    <p appHighlight>Welcome Back Sams </p>
+
+ </div>
+
+ <ng-template #loginBlock>
+    <p>Please login to continue</p>
+ </ng-template>
+
+ <hr>
+ <div >
+    <h2>ngIf Else If Example</h2>
+
+    <button (click)="changeStatus()" >Next Status</button>
+
+    <!-- Status Check -->
+
+    <p *ngIf="status===1 ; else status2">
+        Status is 1 : Waiting...
+    </p>
+
+    <ng-template #status2>
+        <p *ngIf="status===2; else status3">
+            Status is 2 : Processing...
+        </p>
+    </ng-template>
+    <ng-template #status3>
+        <p >
+            Status is 3 : Completed
+        </p>
+    </ng-template>
+
+ </div>
+
+ <!-- ngfor Example -->
+  <div class="container" style="background-color: gold;">
+     <h1>Letters List</h1>
+ <hr><hr>
+
+ <ul>
+    <li *ngFor="let v of Letters ; index as i">
+        {{i+1}} = {{v}}
+    </li>
+ </ul>
+
+ <hr><hr>
+   </div>
+
+
+ <!-- ngSwitch Example -->
+  <h3>Role based UI</h3>
+  <div [ngSwitch]="role" class="container" style="background-color: yellow;">
+  <p *ngSwitchCase="'admin'">You are an <b>Admin</b> : Full Access</p>
+  <p *ngSwitchCase="'user'">You are a <b>User</b> : Limited Access</p>
+  <p *ngSwitchDefault>You are a <b>Guest</b> : Please Sign Up </p>
+
+  </div>
+
+  <!-- ngStyle Example -->
+
+  <h1>NgStyle Example</h1>
+
+  <div>
+    <p [ngStyle]="{'color' : isActive ? 'green' : 'red' , 'font-size' : fontSize + 'px'}">
+        this changes color and size dynamically
+    </p>
+
+    <button (click)="toggleActive()">Toggle Active</button>
+    <button (click)="increaseFontSize()">Increase Font</button>
+    <button (click)="decreaseFontSize()">Decrease Font</button>
+  </div>
+
+  <hr><hr>
+
+  <!-- //ngClass Example -->
+
+  <h1>ngClass Example</h1>
+
+    <p [ngClass]="{'active-text': isActive2, 'inactive-text': !isActive2}">
+      This text switches classes.
+   </p>
+
+   <button (click)="toggleActive2()">Toggle class</button>
+
+   <hr><hr>
+
+   <!-- //  UsingCustom Directive -->
+
+   <p appHighlight>Hover to Change Color</p>
+ 
+
+
+
+
+
+
+
+
+ 
+
